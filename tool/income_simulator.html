@@ -14,8 +14,9 @@
   <div class="page-info">
     <h2 class="title">分配金・配当金シミュレーター</h2>
     <p class="description">
-      保有している銘柄の金額と想定年利、受取月から、1年間の分配金・配当金の目安を計算します。<br>
-      年間の見込み額を選択した受取月に均等に割り振って計算します。税金や実際の支払額は考慮していません。
+      保有している投資信託・株式の銘柄の想定年利、1年間の受取回数から月ごとの分配金・配当金の目安を計算します。<br>
+      年間の見込み額を選択した受取月に均等に割り振って計算します。<br>
+      ※税金で差し引かれる分の計算は未実装です…<br>
     </p>
   </div>
 
@@ -29,22 +30,6 @@
             <th scope="col">想定年利（%）</th>
             <th scope="col" colspan="12">受取月</th>
             <th scope="col">削除</th>
-          </tr>
-          <tr class="month-heading">
-            <th colspan="3"></th>
-            <th scope="col">1月</th>
-            <th scope="col">2月</th>
-            <th scope="col">3月</th>
-            <th scope="col">4月</th>
-            <th scope="col">5月</th>
-            <th scope="col">6月</th>
-            <th scope="col">7月</th>
-            <th scope="col">8月</th>
-            <th scope="col">9月</th>
-            <th scope="col">10月</th>
-            <th scope="col">11月</th>
-            <th scope="col">12月</th>
-            <th></th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -60,7 +45,8 @@
         <thead>
           <tr>
             <th scope="col">月</th>
-            <th scope="col">受取見込み額</th>
+            <th scope="col">受取見込み額（合計）</th>
+            <th scope="col">内訳</th>
           </tr>
         </thead>
         <tbody id="resultBody"></tbody>
@@ -68,6 +54,7 @@
           <tr>
             <th scope="row">合計</th>
             <td id="resultTotal">-</td>
+            <td>-</td>
           </tr>
         </tfoot>
       </table>

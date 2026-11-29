@@ -1,5 +1,7 @@
 'use strict'
 {
+  const storageKey = 'kuma-kosaku_loan';
+
   // --------------------------------------------------
   // アコーディオン付与
   // --------------------------------------------------
@@ -209,14 +211,14 @@
       loanYears,
       prepayList
     };
-    localStorage.setItem("kuma-kosaku_loan", JSON.stringify(data));
+    localStorage.setItem(storageKey, JSON.stringify(data));
   }
 
   // --------------------------------------------------
   // 入力情報の復元
   // --------------------------------------------------
   function loadSettings() {
-    const data = JSON.parse(localStorage.getItem("kuma-kosaku_loan"));
+    const data = JSON.parse(localStorage.getItem(storageKey));
     if (!data) {
       // 保存情報がなければスルー
       return;

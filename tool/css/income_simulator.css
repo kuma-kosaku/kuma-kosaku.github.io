@@ -1,4 +1,5 @@
 .container {
+
   #incomeTable,
   #result table {
     border-collapse: collapse;
@@ -46,8 +47,21 @@
     font-weight: normal;
   }
 
+  #incomeTable .month-options {
+    display: grid;
+    gap: 6px;
+  }
+
+  #incomeTable .month-group {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+
   #incomeTable .month-cell {
-    white-space: nowrap;
+    padding: 6px;
+    white-space: normal;
   }
 
   #simulate {
@@ -73,6 +87,14 @@
 
   #result td {
     text-align: right;
+  }
+
+  #result .result-breakdown {
+    text-align: left;
+  }
+
+  #result .result-breakdown div {
+    white-space: nowrap;
   }
 
   #result tfoot th,

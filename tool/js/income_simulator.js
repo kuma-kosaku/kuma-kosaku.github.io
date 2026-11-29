@@ -3,13 +3,19 @@
   const storageKey = 'kuma-kosaku_income';
   const monthCount = 12;
 
-  function setStatus(message) {
+  // --------------------------------------------------
+  // メッセージ表示
+  // --------------------------------------------------
+  function setMessage(message) {
     document.getElementById('status').textContent = message;
   }
 
+  // --------------------------------------------------
+  // 新しいインカム欄を追加
+  // --------------------------------------------------
   function createIncomeRow(savedData) {
     const row = document.createElement('tr');
-
+    // 銘柄入力
     const nameCell = document.createElement('td');
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
@@ -19,7 +25,7 @@
     nameInput.value = savedData ? savedData.name : '';
     nameCell.appendChild(nameInput);
     row.appendChild(nameCell);
-
+    // 保有金額入力
     const amountCell = document.createElement('td');
     const amountInput = document.createElement('input');
     amountInput.type = 'number';
@@ -31,7 +37,7 @@
     amountInput.value = savedData ? savedData.amount : '';
     amountCell.appendChild(amountInput);
     row.appendChild(amountCell);
-
+    // 想定年利入力
     const rateCell = document.createElement('td');
     const rateInput = document.createElement('input');
     rateInput.type = 'number';
@@ -43,24 +49,35 @@
     rateInput.value = savedData ? savedData.rate : '';
     rateCell.appendChild(rateInput);
     row.appendChild(rateCell);
-
-    for (let month = 1; month <= monthCount; month++) {
-      const monthCell = document.createElement('td');
-      monthCell.className = 'month-cell';
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.className = 'income-month';
-      checkbox.value = String(month);
-      checkbox.setAttribute('aria-label', `${month}月`);
-      checkbox.checked = Boolean(savedData && savedData.months.includes(month));
-      monthCell.appendChild(checkbox);
-      row.appendChild(monthCell);
+    // 受取月入力
+    const monthCell = document.createElement('td');
+    monthCell.className = 'month-cell';
+    monthCell.colSpan = 12;
+    const monthOptions = document.createElement('div');
+    monthOptions.className = 'month-options';
+    for (let startMonth = 1; startMonth <= monthCount; startMonth += 6) {
+      const monthGroup = document.createElement('div');
+      monthGroup.className = 'month-group';
+      for (let month = startMonth; month < startMonth + 6; month++) {
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'income-month';
+        checkbox.value = String(month);
+        checkbox.checked = Boolean(savedData && savedData.months.includes(month));
+        const label = document.createElement('label');
+        label.appendChild(checkbox);
+        label.append(`${month}月`);
+        monthGroup.appendChild(label);
+      }
+      monthOptions.appendChild(monthGroup);
     }
-
+    monthCell.appendChild(monthOptions);
+    row.appendChild(monthCell);
+    // 削除ボタン
     const deleteCell = document.createElement('td');
     const deleteButton = document.createElement('button');
     deleteButton.type = 'button';
-    deleteButton.textContent = '削除';
+    deleteButton.textContent = 'Delete';
     deleteButton.addEventListener('click', () => row.remove());
     deleteCell.appendChild(deleteButton);
     row.appendChild(deleteCell);
@@ -68,6 +85,9 @@
     document.querySelector('#incomeTable tbody').appendChild(row);
   }
 
+  // --------------------------------------------------
+  // インカム欄の読み取り
+  // --------------------------------------------------
   function readIncomeRows() {
     const rows = [];
     let yearlyTotal = 0;
@@ -89,7 +109,7 @@
         return null;
       }
       if (months.length === 0) {
-        setStatus(`${name}の受取月を1つ以上選択してください。`);
+        setMessage(`${name}の受取月を1つ以上選択してください。`);
         return null;
       }
 
@@ -97,20 +117,93 @@
       const rate = Number(rateInput.value);
       const annualIncome = Math.round(amount * rate / 100);
       if (!Number.isSafeInteger(annualIncome)) {
-        setStatus(`${name}の年間見込み額が大きすぎます。金額または年利を確認してください。`);
+        setMessage(`${name}の年間見込み額が大きすぎます。金額または年利を確認してください。`);
         return null;
       }
       yearlyTotal += annualIncome;
       if (!Number.isSafeInteger(yearlyTotal)) {
-        setStatus('年間合計額が大きすぎます。保有金額または年利を確認してください。');
+        setMessage('年間合計額が大きすぎます。保有金額または年利を確認してください。');
         return null;
       }
-
       rows.push({ name, amount, rate, months, annualIncome });
     }
     return rows;
   }
 
+  // --------------------------------------------------
+  // 結果の表示
+  // --------------------------------------------------
+  function renderResult(rows) {
+    const monthlyTotals = Array(monthCount).fill(0);
+    const monthlyBreakdowns = Array.from({ length: monthCount }, () => []);
+    let total = 0;
+
+    rows.forEach(({ name, months, annualIncome }) => {
+      const monthlyBase = Math.floor(annualIncome / months.length);
+      const remainder = annualIncome % months.length;
+
+      months.forEach((month, index) => {
+        const amount = monthlyBase + (index < remainder ? 1 : 0);
+        monthlyTotals[month - 1] += amount;
+        monthlyBreakdowns[month - 1].push({ name, amount });
+      });
+
+      total += annualIncome;
+    });
+
+    const resultBody = document.getElementById('resultBody');
+    resultBody.replaceChildren();
+
+    monthlyTotals.forEach((amount, index) => {
+      const row = document.createElement('tr');
+
+      const monthCell = document.createElement('th');
+      monthCell.scope = 'row';
+      monthCell.textContent = `${index + 1}月`;
+
+      const amountCell = document.createElement('td');
+      amountCell.textContent = `${amount.toLocaleString()}円`;
+
+      const breakdownCell = document.createElement('td');
+      breakdownCell.className = 'result-breakdown';
+
+      monthlyBreakdowns[index].forEach(({ name, amount: breakdownAmount }) => {
+        const item = document.createElement('div');
+        item.textContent = `${name}（${breakdownAmount.toLocaleString()}円）`;
+        breakdownCell.appendChild(item);
+      });
+
+      row.append(monthCell, amountCell, breakdownCell);
+      resultBody.appendChild(row);
+    });
+
+    document.getElementById('resultTotal').textContent =
+      `${total.toLocaleString()}円`;
+  }
+
+  // --------------------------------------------------
+  // シミュレーション実行
+  // --------------------------------------------------
+  function simulate() {
+    setMessage('');
+    const rows = readIncomeRows();
+    if (!rows || rows.length === 0) {
+      if (rows && rows.length === 0) {
+        setMessage('銘柄を1件以上入力してください。');
+      }
+      return;
+    }
+
+    const saved = saveSettings(rows);
+    renderResult(rows);
+    if (saved) {
+      setMessage('入力内容を保存し、年間の見込み額を計算しました。');
+    }
+  }
+
+  // --------------------------------------------------
+  // 入力情報の保存
+  // --------------------------------------------------
   function saveSettings(rows) {
     const data = rows.map(({ name, amount, rate, months }) => ({
       name,
@@ -122,57 +215,15 @@
       localStorage.setItem(storageKey, JSON.stringify(data));
       return true;
     } catch (error) {
-      setStatus('入力内容をブラウザーに保存できませんでした。ブラウザーの設定を確認してください。');
-      console.error('income simulator: failed to save settings', error);
+      setMessage('入力内容をブラウザーに保存できませんでした。');
+      console.error('income simulator: 入力内容をブラウザーに保存できませんでした。', error);
       return false;
     }
   }
 
-  function renderResult(rows) {
-    const monthlyTotals = Array(monthCount).fill(0);
-    let total = 0;
-
-    rows.forEach(({ months, annualIncome }) => {
-      const monthlyBase = Math.floor(annualIncome / months.length);
-      const remainder = annualIncome % months.length;
-      months.forEach((month, index) => {
-        monthlyTotals[month - 1] += monthlyBase + (index < remainder ? 1 : 0);
-      });
-      total += annualIncome;
-    });
-
-    const resultBody = document.getElementById('resultBody');
-    resultBody.replaceChildren();
-    monthlyTotals.forEach((amount, index) => {
-      const row = document.createElement('tr');
-      const monthCell = document.createElement('th');
-      monthCell.scope = 'row';
-      monthCell.textContent = `${index + 1}月`;
-      const amountCell = document.createElement('td');
-      amountCell.textContent = `${amount.toLocaleString()}円`;
-      row.append(monthCell, amountCell);
-      resultBody.appendChild(row);
-    });
-    document.getElementById('resultTotal').textContent = `${total.toLocaleString()}円`;
-  }
-
-  function simulate() {
-    setStatus('');
-    const rows = readIncomeRows();
-    if (!rows || rows.length === 0) {
-      if (rows && rows.length === 0) {
-        setStatus('銘柄を1件以上入力してください。');
-      }
-      return;
-    }
-
-    const saved = saveSettings(rows);
-    renderResult(rows);
-    if (saved) {
-      setStatus('入力内容を保存し、年間の見込み額を計算しました。');
-    }
-  }
-
+  // --------------------------------------------------
+  // 入力情報の復元
+  // --------------------------------------------------
   function loadSettings() {
     let stored;
     try {
@@ -184,8 +235,8 @@
       stored = JSON.parse(rawData);
     } catch (error) {
       createIncomeRow();
-      setStatus('保存データを読み込めませんでした。入力し直して決定してください。');
-      console.error('income simulator: failed to load settings', error);
+      setMessage('保存データを読み込めませんでした。');
+      console.error('income simulator: 保存データを読み込めませんでした。', error);
       return;
     }
 
@@ -197,7 +248,7 @@
       item.months.some(month => !Number.isInteger(month) || month < 1 || month > monthCount)
     )) {
       createIncomeRow();
-      setStatus('保存データの形式が正しくありません。入力し直して決定してください。');
+      setMessage('保存データの形式が正しくありません。入力を確認してください。');
       return;
     }
 
