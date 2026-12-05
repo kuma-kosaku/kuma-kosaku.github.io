@@ -43,6 +43,21 @@
     min-height: auto;
   }
 
+  #incomeTable input[type="radio"] {
+    width: auto;
+    min-height: auto;
+  }
+
+  #incomeTable .account-options {
+    display: grid;
+    gap: 4px;
+    text-align: left;
+  }
+
+  #incomeTable .account-options label {
+    white-space: nowrap;
+  }
+
   #incomeTable .month-heading th {
     font-weight: normal;
   }

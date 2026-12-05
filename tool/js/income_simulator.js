@@ -2,6 +2,7 @@
 {
   const storageKey = 'kuma-kosaku_income';
   const monthCount = 12;
+  let incomeRowId = 0;
 
   // --------------------------------------------------
   // メッセージ表示
@@ -49,6 +50,28 @@
     rateInput.value = savedData ? savedData.rate : '';
     rateCell.appendChild(rateInput);
     row.appendChild(rateCell);
+    // 口座種別入力
+    const accountTypeCell = document.createElement('td');
+    const accountOptions = document.createElement('div');
+    accountOptions.className = 'account-options';
+    const accountType = savedData ? savedData.accountType : 'tokutei';
+    const accountGroupName = `income-account-${incomeRowId++}`;
+    [
+      { value: 'tokutei', label: '特定' },
+      { value: 'nisa', label: 'NISA' }
+    ].forEach(option => {
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.className = 'income-account-type';
+      radio.name = accountGroupName;
+      radio.value = option.value;
+      radio.checked = accountType === option.value;
+      const label = document.createElement('label');
+      label.append(radio, option.label);
+      accountOptions.appendChild(label);
+    });
+    accountTypeCell.appendChild(accountOptions);
+    row.appendChild(accountTypeCell);
     // 受取月入力
     const monthCell = document.createElement('td');
     monthCell.className = 'month-cell';
@@ -95,6 +118,7 @@
       const name = row.querySelector('.income-name').value.trim();
       const amountInput = row.querySelector('.income-amount');
       const rateInput = row.querySelector('.income-rate');
+      const accountType = row.querySelector('.income-account-type:checked').value;
       const months = Array.from(row.querySelectorAll('.income-month:checked'))
         .map(checkbox => Number(checkbox.value));
 
@@ -115,17 +139,20 @@
 
       const amount = Number(amountInput.value);
       const rate = Number(rateInput.value);
-      const annualIncome = Math.round(amount * rate / 100);
-      if (!Number.isSafeInteger(annualIncome)) {
+      const grossAnnualIncome = Math.round(amount * rate / 100);
+      if (!Number.isSafeInteger(grossAnnualIncome)) {
         setMessage(`${name}の年間見込み額が大きすぎます。金額または年利を確認してください。`);
         return null;
       }
+      const annualIncome = accountType === 'nisa'
+        ? grossAnnualIncome
+        : Math.round(grossAnnualIncome * 4 / 5);
       yearlyTotal += annualIncome;
       if (!Number.isSafeInteger(yearlyTotal)) {
         setMessage('年間合計額が大きすぎます。保有金額または年利を確認してください。');
         return null;
       }
-      rows.push({ name, amount, rate, months, annualIncome });
+      rows.push({ name, amount, rate, accountType, months, annualIncome });
     }
     return rows;
   }
@@ -205,10 +232,11 @@
   // 入力情報の保存
   // --------------------------------------------------
   function saveSettings(rows) {
-    const data = rows.map(({ name, amount, rate, months }) => ({
+    const data = rows.map(({ name, amount, rate, accountType, months }) => ({
       name,
       amount,
       rate,
+      accountType,
       months
     }));
     try {
@@ -244,6 +272,8 @@
       !item || typeof item.name !== 'string' ||
       !Number.isFinite(Number(item.amount)) ||
       !Number.isFinite(Number(item.rate)) ||
+      (item.accountType !== undefined &&
+        !['tokutei', 'nisa'].includes(item.accountType)) ||
       !Array.isArray(item.months) ||
       item.months.some(month => !Number.isInteger(month) || month < 1 || month > monthCount)
     )) {
@@ -260,6 +290,7 @@
       name: item.name,
       amount: item.amount,
       rate: item.rate,
+      accountType: item.accountType || 'tokutei',
       months: item.months
     }));
   }
