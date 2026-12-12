@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>kuma-kosaku 村の案内所</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:
+        "MS Gothic",
+        monospace;
+}
+
+.game-screen{
+    width:90%;
+    max-width:700px;
+}
+
+.window{
+    background:#0018A8;
+
+    border-top:4px solid #fff;
+    border-left:4px solid #fff;
+
+    border-right:4px solid #888;
+    border-bottom:4px solid #888;
+
+    padding:24px;
+
+    box-shadow:
+        0 0 0 4px #000,
+        0 0 0 8px #fff;
+}
+
+.title{
+    font-size:1.8rem;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.message{
+    margin-bottom:20px;
+    line-height:1.8;
+}
+
+.menu{
+    list-style:none;
+    margin-top:20px;
+}
+
+.menu li{
+
+    padding:8px;
+
+    cursor:pointer;
+
+    transition:0.1s;
+}
+
+.menu li.active{
+    background:rgba(255,255,255,0.12);
+}
+
+.cursor{
+    display:inline-block;
+    width:20px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+.info{
+    margin-top:25px;
+    color:#ddd;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#aaa;
+    font-size:0.9rem;
+}
+</style>
+</head>
+<body>
+
+<div class="game-screen">
+
+    <div class="window">
+
+        <div class="title">
+            🐻 kuma-kosaku
+        </div>
+
+        <div class="message">
+
+            ようこそ。
+
+            <br><br>
+
+            ここは
+            タカユキの
+            ものづくりの村です。
+
+            <br><br>
+
+            行き先を選んでください。
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active" data-link="#">
+                <span class="cursor">▶</span>
+                ツール
+            </li>
+
+            <li data-link="#">
+                試作品
+            </li>
+
+            <li data-link="#">
+                Unityゲーム
+            </li>
+
+            <li data-link="#">
+                ブログ
+            </li>
+
+            <li data-link="#">
+                About
+            </li>
+
+        </ul>
+
+        <div class="info">
+            ↑ ↓ キーで移動 / Enterで決定
+        </div>
+
+    </div>
+
+    <div class="footer">
+        LV: 27　JOB: MAKER
+    </div>
+
+</div>
+
+<script>
+
+const items = document.querySelectorAll(".menu li");
+let index = 0;
+
+function updateMenu(){
+
+    items.forEach((item,i)=>{
+
+        item.classList.remove("active");
+
+        item.innerHTML =
+            item.textContent;
+
+        if(i===index){
+
+            item.classList.add("active");
+
+            item.innerHTML =
+                '<span class="cursor">▶</span> '
+                + item.textContent;
+        }
+    });
+}
+
+document.addEventListener("keydown",(e)=>{
+
+    if(e.key==="ArrowDown"){
+
+        index++;
+
+        if(index>=items.length){
+            index=0;
+        }
+
+        updateMenu();
+    }
+
+    if(e.key==="ArrowUp"){
+
+        index--;
+
+        if(index<0){
+            index=items.length-1;
+        }
+
+        updateMenu();
+    }
+
+    if(e.key==="Enter"){
+
+        alert(
+            items[index].textContent +
+            " へ移動！"
+        );
+
+        // 実際にはページ遷移
+        // location.href = items[index].dataset.link;
+    }
+});
+
+items.forEach((item,i)=>{
+
+    item.addEventListener("click",()=>{
+
+        index=i;
+
+        updateMenu();
+
+        alert(
+            item.textContent +
+            " へ移動！"
+        );
+    });
+
+});
+
+</script>
+
+</body>
+</html>
