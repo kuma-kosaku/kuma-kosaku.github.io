@@ -41,7 +41,7 @@ function execEvent(id) {
     case "event04":
       // 通知ウィンドウ(画像＋テキスト)
       notify_img(
-        "img/01_bbs/horror_icon.png",
+        "img/horror_icon.png",
         "もƯ̵̝̼̦̪͒̌ͮ̂̕͜すQ̸̬̞̭̬ͯ̎͒̆͘͟͡貴方をb̶̩̦͇̹̑͒́͂͘͘͢迎え(̧ͮͦͪ̏͡҉̧̦̦̜͔行きz̤̮̞͕̍̑̇̈́͜͟͢͞す。"
       );
       scroll_lock(1500);
@@ -49,17 +49,17 @@ function execEvent(id) {
     case "event05":
       // トースト表示後、ウィンドウを大量表示
       notify_img(
-        "img/01_bbs/horror_icon.png",
+        "img/horror_icon.png",
         "貴f̷̡͇̩͉̪͌ͪ̉͗́͢の近z̢̛̻̱͚̯̓̈́͑̒̕͞にr̐̆̓̈͠͏҉̵͎͉͆ͅます。"
       );
       setTimeout(() => {
         notify_spawn(
-          "img/01_bbs/horror_icon.png",
+          "img/horror_icon.png",
           "迎えC̷̨̳͇͔̪ͣ̽̈́ͣ́͞行y̷̶̤͔̞̮̅̄̂̉́͟ます",
           10
         );
         notify_spawn(
-          "img/01_bbs/horror_icon.png",
+          "img/horror_icon.png",
           "連れI̵̧̢̤̜͕̮ͨͬͣ̍̕いȨ̶̸͚͇̥͎̐ͪ̇̔͠ます",
           10
         );
@@ -76,7 +76,7 @@ function execEvent(id) {
       img.classList.add("show");
       // 別ページへ移動
       setTimeout(() => {
-        location.href = "01_bbs_end.html";
+        location.href = "bbs_end.html";
       }, 10000);
       break;
   }
