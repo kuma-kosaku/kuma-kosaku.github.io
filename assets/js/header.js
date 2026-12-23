@@ -9,9 +9,8 @@
       window.location.pathname.includes("/tool/") ||
       window.location.pathname.includes("/sandbox/") ||
       window.location.pathname.includes("/work/");
-    const headerPath = isSubPage
-      ? "../assets/header.html"
-      : "./assets/header.html";
+    const assetsPath = isSubPage ? "../assets/" : "./assets/";
+    const headerPath = `${assetsPath}header.html`;
 
     fetch(headerPath)
       .then(res => res.text())
@@ -24,6 +23,25 @@
           homeLink.href = isSubPage
             ? "../index.html"
             : "./index.html";
+        }
+
+        const bearImage = document.getElementById("header-bear");
+        if (bearImage) {
+          const bearImages = ["bear_01.png", "bear_02.png", "bear_03.png"];
+          let currentIndex = Math.floor(Math.random() * bearImages.length);
+          const showBear = () => {
+            bearImage.src = `${assetsPath}img/${bearImages[currentIndex]}`;
+          };
+
+          showBear();
+          window.setInterval(() => {
+            let nextIndex;
+            do {
+              nextIndex = Math.floor(Math.random() * bearImages.length);
+            } while (nextIndex === currentIndex);
+            currentIndex = nextIndex;
+            showBear();
+          }, 1000);
         }
       })
       .catch(err => console.error("ヘッダー読み込み失敗", err));
