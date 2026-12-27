@@ -139,7 +139,7 @@
     }
 
     // アコーディオン表示
-    const resultDiv = document.getElementById("result");
+    const resultDiv = document.getElementById("result-area");
     resultDiv.innerHTML = "";
 
     Object.keys(result).forEach(year => {
@@ -193,11 +193,11 @@
     // 繰上げ返済の入力部分
     const prepayList = [];
     document.querySelectorAll("#prepayTable tbody tr").forEach(row => {
-      const ppm = row.querySelector(".pp-month").value;
+      const ppmon = row.querySelector(".pp-month").value;
       const amt = Number(row.querySelector(".pp-amount").value);
       const type = row.querySelector(".pp-type").value;
-      if (ppm) {
-        const [y, mm] = ppm.split("-").map(Number);
+      if (ppmon) {
+        const [y, mm] = ppmon.split("-").map(Number);
         prepayList.push({ year: y, month: mm, amount: amt, type });
       }
     });

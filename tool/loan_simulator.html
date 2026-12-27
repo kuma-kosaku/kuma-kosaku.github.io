@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ローン返済シミュレーター</title>
   <link rel="stylesheet" href="../assets/css/base_style.css">
+  <link rel="stylesheet" href="../assets/css/base_style_sp.css" media="screen and (max-width: 767px)">
   <link rel="stylesheet" href="css/loan_simulator.css">
 </head>
 
@@ -21,54 +22,71 @@
   </div>
 
   <main class="container">
-    <div class="input-form">
-      <label>借入金額：</label>
-      <input type="number" id="loanAmount" value="5000">（万円）
-    </div>
-    <div class="input-form">
-      <label>金利：</label>
-      <input type="number" id="interestRate" value="2.0" step="0.01">（年利％）
-    </div>
-    <div class="input-form">
-      <label>返済期間：</label>
-      <input type="number" id="loanYears" value="35">（年）
-    </div>
-    <div class="input-form">
-      <label>返済開始：</label>
-      <input type="month" id="startMonth">（年 / 月）
-    </div>
-    <div class="input-form">
-      <label>優遇金利：</label>
-      <input type="number" id="discountRate" value="1.2" step="0.01">（年利％）
-    </div>
-    <div class="input-form">
-      <label>優遇期間：</label>
-      <input type="number" id="discountYears" value="5">（年）
-    </div>
-
-    <div class="pp-area">
-      <h3>繰上げ返済</h3>
-      <small>
-        ※繰上げ返済は月々の返済の後に実行される計算になっています。<br>
-        　繰上げ（返済額軽減）による金額再計算は翌月の返済額に反映されます。
-      </small>
-      <table id="prepayTable">
-        <thead>
-          <tr>
-            <th>年月</th>
-            <th>金額</th>
-            <th>方式</th>
-            <th>削除</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <button id=addPrepayRow>行を追加</button><br><br>
-    </div>
-
-    <button id="simulate">計算する</button>
-
-    <div id="result" class="accordion"></div>
+    <table>
+      <tr class="input-form">
+        <th><label for="loanAmount">借入金額：</label></th>
+        <td><input type="number" id="loanAmount" value="5000">（万円）</td>
+      </tr>
+      <tr class="input-form">
+        <th><label for="interestRate">金利：</label></th>
+        <td><input type="number" id="interestRate" value="2.0" step="0.01">（年利％）</td>
+      </tr>
+      <tr class="input-form">
+        <th><label for="loanYears">返済期間：</label></th>
+        <td><input type="number" id="loanYears" value="35">（年）</td>
+      </tr>
+      <tr class="input-form">
+        <th><label for="startMonth">返済開始：</label></th>
+        <td><input type="month" id="startMonth">（年 / 月）</td>
+      </tr>
+      <tr class="input-form">
+        <th><label>優遇金利：</label></th>
+        <td><input type="number" id="discountRate" value="1.2" step="0.01">（年利％）</td>
+      </tr>
+      <tr class="input-form">
+        <th><label>優遇期間：</label></th>
+        <td><input type="number" id="discountYears" value="5">（年）</td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <div id="prepay-area">
+            <h3>繰上げ返済</h3>
+            <div>
+              ※繰上げ返済は月々の返済の後に実行される計算になっています。<br>
+              　繰上げ（返済額軽減）による金額再計算は翌月の返済額に反映されます。
+            </div>
+            <table id="prepayTable">
+              <thead>
+                <tr>
+                  <th>年月</th>
+                  <th>金額</th>
+                  <th>方式</th>
+                  <th>削除</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th></th>
+        <td class="button-area">
+          <button id=addPrepayRow>行を追加</button>
+        </td>
+      </tr>
+      <tr>
+        <th></th>
+        <td class="button-area">
+          <button id="simulate">計算する</button>
+        </td>
+      </tr>
+      <tr>
+        <th></th>
+        <td>
+          <div id="result-area" class="accordion"></div>
+        </td>
+    </table>
   </main>
 
   <script src="../assets/js/header.js"></script>

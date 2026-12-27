@@ -19,7 +19,7 @@
     let value = 0;
     let prevValue = 0;
 
-    const container = document.getElementById('resultContainer');
+    const container = document.getElementById('result-area');
     container.innerHTML = '';
 
     let [year, month] = startMonth.split('-').map(Number);
@@ -49,13 +49,9 @@
         currentYear = year;
 
         detailsEl = document.createElement('details');
-        detailsEl.style.marginBottom = '10px';
 
         const summaryEl = document.createElement('summary');
         summaryEl.textContent = `${year}年　年初の評価額：${prevValue.toLocaleString()}円`;
-        summaryEl.style.cursor = 'pointer';
-        summaryEl.style.fontWeight = 'bold';
-
         detailsEl.appendChild(summaryEl);
 
         // 年ごとのテーブル

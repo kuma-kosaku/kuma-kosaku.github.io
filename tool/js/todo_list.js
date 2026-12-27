@@ -33,7 +33,7 @@
     // 削除ボタン
     const deleteButton = document.createElement('button');
     deleteButton.classList.add('todo-delete');
-    deleteButton.textContent = 'Delete';
+    deleteButton.textContent = '消す';
     // 削除ボタンが押されたら対象のliタグを削除する
     deleteButton.addEventListener('click', () => {
       todoList.removeChild(li);

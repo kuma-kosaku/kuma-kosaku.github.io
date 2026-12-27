@@ -1,16 +1,24 @@
-.container {
-  #simulate {
-    margin-left: 180px;
+#button-area {
+  text-align: right;
+}
+
+#result-area {
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 1rem;
   }
 
-  th,
-  td {
-    border: 1px solid #ccc;
-    padding: 6px 10px;
-    text-align: right;
+  table {
+    border: 1px solid #aaa;
+    border-collapse: collapse;
   }
-
   th {
-    background: #e0e0ff;
+    border: 1px solid #aaa;
+    text-align: center;
+  }
+  td {
+    border: 1px solid #aaa;
+    text-align: right;
   }
 }
