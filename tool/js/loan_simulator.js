@@ -3,14 +3,6 @@
   const storageKey = 'kuma-kosaku_loan';
 
   // --------------------------------------------------
-  // アコーディオン付与
-  // --------------------------------------------------
-  function toggleAccordion(el) {
-    const body = el.nextElementSibling;
-    body.style.display = (body.style.display === "block") ? "none" : "block";
-  }
-
-  // --------------------------------------------------
   // 繰り上げ返済行の動作
   // --------------------------------------------------
   function addPrepayRow() {
@@ -19,7 +11,7 @@
 
     row.innerHTML = `
     <td><input type="month" class="pp-month"></td>
-    <td><input type="number" class="pp-amount">（万円）</td>
+    <td><input type="number" class="pp-amount"></td>
     <td>
       <select class="pp-type">
         <option value="shorten">期間短縮</option>
@@ -143,13 +135,14 @@
     resultDiv.innerHTML = "";
 
     Object.keys(result).forEach(year => {
+      // アコーディオン
+      const details = document.createElement("details");
+      details.className = "accordion";
+
       // アコーディオンのヘッダ
       const header = document.createElement("summary");
       header.className = "acc-header";
       header.textContent = `${year}年（${result[year][0].ym} の支払から）`;
-      header.style.cursor = 'pointer';
-      header.style.fontWeight = 'bold';
-      header.onclick = () => toggleAccordion(header);
       
       // 1年分表示
       const body = document.createElement("div");
@@ -173,8 +166,9 @@
       });
       html += "</tbody></table>";
       body.innerHTML = html;
-      resultDiv.appendChild(header);
-      resultDiv.appendChild(body);
+      details.appendChild(header);
+      details.appendChild(body);
+      resultDiv.appendChild(details);
     });
     // 入力内容の保存
     saveSettings();
@@ -239,7 +233,7 @@
       const tr = document.createElement("tr");
       tr.innerHTML = `
       <td><input type="month" class="pp-month" value="${pp.year}-${String(pp.month).padStart(2, "0")}"></td>
-      <td><input type="number" class="pp-amount" value="${pp.amount}">（万円）</td>
+      <td><input type="number" class="pp-amount" value="${pp.amount}"></td>
       <td>
         <select class="pp-type">
           <option value="shorten" ${pp.type === "shorten" ? "selected" : ""}>期間短縮</option>
